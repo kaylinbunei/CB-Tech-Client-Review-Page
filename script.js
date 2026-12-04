@@ -28,6 +28,27 @@ const SERVICE_NAMES = {
 const form = document.getElementById("f");
 const errorBox = document.getElementById("err");
 const sendButton = document.getElementById("go");
+const themeToggle = document.getElementById("theme-toggle");
+
+function updateThemeToggle() {
+  const isDark = document.documentElement.dataset.theme === "dark";
+  themeToggle.textContent = isDark ? "Dark mode: On" : "Dark mode: Off";
+  themeToggle.setAttribute("aria-pressed", String(isDark));
+}
+
+updateThemeToggle();
+
+themeToggle.addEventListener("click", () => {
+  document.documentElement.dataset.theme =
+    document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  updateThemeToggle();
+
+  try {
+    localStorage.setItem("cb-tech-review-theme", document.documentElement.dataset.theme);
+  } catch (error) {
+    console.warn("Could not save the theme preference; it will reset on reload.", error);
+  }
+});
 
 
 /* ---------- 2. Build the star ratings ---------- */

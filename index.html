@@ -4,39 +4,54 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Review CB Tech</title>
+<script>
+  try {
+    const savedTheme = localStorage.getItem("cb-tech-review-theme");
+    document.documentElement.dataset.theme =
+      savedTheme === "dark" || savedTheme === "light"
+        ? savedTheme
+        : (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  } catch (error) {
+    console.warn("Could not load the saved theme; using the system preference.", error);
+    document.documentElement.dataset.theme =
+      window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <main>
-  <h1>How did CB Tech do?</h1>
-  <p class="lead">Your review takes about a minute and helps us improve.</p>
+  <button type="button" class="theme-toggle" id="theme-toggle" aria-pressed="false">Dark mode: Off</button>
+  <header class="page-header">
+    <img class="logo" src="CBT Logo HR.png" alt="CB Tech I.T. Solutions">
+    <h1>How did CB Tech do?</h1>
+    <p class="lead">Your review takes about a minute and helps us improve.</p>
+  </header>
 
   <form id="f" novalidate>
     <fieldset>
       <legend>What did we help you with?</legend>
       <div class="services" id="svc">
         <div><input type="radio" name="service" id="s1" value="products"><label for="s1"><b>Software Issues</b><span>Microsoft 365, Windows</span></label></div>
-        <div><input type="radio" name="service" id="s2" value="cctv-starlink"><label for="s2"><b>CCTV or Starlink</b><span>Installation</span></label></div>
+        <div><input type="radio" name="service" id="s4" value="repair"><label for="s4"><b>Hardware Issues</b><span>PC, printer, UPS service, server maintenance</span></label></div>
+        <div><input type="radio" name="service" id="s2" value="cctv-starlink"><label for="s2"><b>Installations</b><span>CCTV or Starlink</span></label></div>
         <div><input type="radio" name="service" id="s3" value="systems"><label for="s3"><b>Systems</b><span>Implementation (Biometrics/ERP)</span></label></div>
-        <div><input type="radio" name="service" id="s4" value="repair"><label for="s4"><b>Repair</b><span>PC, printer, hardware,</span></label></div>
         <div><input type="radio" name="service" id="s5" value="onsite"><label for="s5"><b>On-site visit</b><span>Technician came on-site</span></label></div>
       </div>
     </fieldset>
 
     <fieldset>
-      <legend>Overall rating</legend>
-      <div class="stars" role="radiogroup" aria-label="Overall rating" data-name="overall"></div>
-    </fieldset>
-
-    <fieldset>
-      <legend>Rate the details <span class="hint">(optional)</span></legend>
+      <legend><b>Rate the details:</b> <span class="hint">(optional)</span></legend>
       <div class="row"><span>Speed</span><div class="stars sm" data-name="speed"></div></div>
       <div class="row"><span>Staff and communication</span><div class="stars sm" data-name="staff"></div></div>
       <div class="row"><span>Value for money</span><div class="stars sm" data-name="value"></div></div>
     </fieldset>
-
+    <fieldset>
+      <legend><b>Overall rating</b></legend>
+      <div class="stars" role="radiogroup" aria-label="Overall rating" data-name="overall"></div>
+    </fieldset>
     <fieldset class="follow" id="fix">
       <legend>Was your problem fixed?</legend>
       <div class="yn">
