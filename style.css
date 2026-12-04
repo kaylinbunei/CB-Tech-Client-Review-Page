@@ -166,12 +166,15 @@ label.t {
 
 /* ---------- 5. Star ratings ---------- */
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
-  flex-wrap: wrap;
+}
+
+.row .stars {
+  justify-self: end;
 }
 
 /* row-reverse lets "~" colour every star before the chosen one */
