@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Review CB Tech</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>How did CB Tech do?</h1>
+  <p class="lead">Your review takes about a minute and helps us improve.</p>
+
+  <form id="f" novalidate>
+    <fieldset>
+      <legend>What did we help you with?</legend>
+      <div class="services" id="svc">
+        <div><input type="radio" name="service" id="s1" value="products"><label for="s1"><b>Software Issues</b><span>Microsoft 365, Windows</span></label></div>
+        <div><input type="radio" name="service" id="s2" value="cctv-starlink"><label for="s2"><b>CCTV or Starlink</b><span>Installation</span></label></div>
+        <div><input type="radio" name="service" id="s3" value="systems"><label for="s3"><b>Systems</b><span>Implementation (Biometrics/ERP)</span></label></div>
+        <div><input type="radio" name="service" id="s4" value="repair"><label for="s4"><b>Repair</b><span>PC, printer, hardware,</span></label></div>
+        <div><input type="radio" name="service" id="s5" value="onsite"><label for="s5"><b>On-site visit</b><span>Technician came on-site</span></label></div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Overall rating</legend>
+      <div class="stars" role="radiogroup" aria-label="Overall rating" data-name="overall"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Rate the details <span class="hint">(optional)</span></legend>
+      <div class="row"><span>Speed</span><div class="stars sm" data-name="speed"></div></div>
+      <div class="row"><span>Staff and communication</span><div class="stars sm" data-name="staff"></div></div>
+      <div class="row"><span>Value for money</span><div class="stars sm" data-name="value"></div></div>
+    </fieldset>
+
+    <fieldset class="follow" id="fix">
+      <legend>Was your problem fixed?</legend>
+      <div class="yn">
+        <label><input type="radio" name="fixed" value="yes"> Yes</label>
+        <label><input type="radio" name="fixed" value="partly"> Partly</label>
+        <label><input type="radio" name="fixed" value="no"> No</label>
+      </div>
+      <div style="margin-top:12px"><label class="t" for="tech">Technician name <span class="hint">(optional)</span></label>
+      <input type="text" id="tech" name="technician" autocomplete="off"></div>
+    </fieldset>
+
+    <fieldset>
+      <label class="t" for="comment">Tell us more</label>
+      <textarea id="comment" name="comment" maxlength="1000" placeholder="What went well? What could we do better?"></textarea>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your details <span class="hint">(optional, so we can follow up)</span></legend>
+      <div class="two">
+        <input type="text" name="name" placeholder="Name" autocomplete="name" aria-label="Name">
+        <input type="tel" name="phone" placeholder="Phone or email" autocomplete="tel" aria-label="Phone or email">
+      </div>
+      <label class="check" style="margin-top:12px"><input type="checkbox" name="publish"> You may show my review on the CB Tech website, with my first name only.</label>
+    </fieldset>
+
+    <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <button type="submit" id="go">Send review</button>
+    <p class="err" id="err" role="alert"></p>
+  </form>
+
+  <section class="thanks" id="ok" tabindex="-1">
+    <h2>Thank you!</h2>
+    <p>Your review has been sent to the CB Tech team.</p>
+  </section>
+</main>
+
+<script src="script.js" defer></script>
+</body>
+</html>

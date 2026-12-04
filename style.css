@@ -1,0 +1,290 @@
+:root {
+  --bg: #f4f7f9;
+  --card: #fff;
+  --ink: #12263a;
+  --mute: #5b6b7a;
+  --line: #d5dee6;
+  --brand: #0a6c8f;
+  --brand-d: #07506b;
+  --star: #f0a202;
+  --err: #b3261e;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e1a24;
+    --card: #152532;
+    --ink: #e8f0f5;
+    --mute: #9db0bf;
+    --line: #2a3e4f;
+    --brand: #46b5d8;
+    --brand-d: #7fd0ea;
+    --star: #f6b93b;
+    --err: #ff8a80;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Sora, system-ui, -apple-system, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+main {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 28px 18px 56px;
+}
+
+h1 {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 6vw, 2.5rem);
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.lead {
+  margin: 0 0 26px;
+  color: var(--mute);
+}
+
+form,
+.thanks {
+  padding: 22px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+
+fieldset {
+  margin: 0 0 24px;
+  padding: 0;
+  border: 0;
+}
+
+legend,
+label.t {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  font-weight: 600;
+}
+
+.hint {
+  color: var(--mute);
+  font-size: 0.85rem;
+  font-weight: 400;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 10px;
+}
+
+.services input {
+  position: absolute;
+  opacity: 0;
+}
+
+.services label {
+  display: block;
+  padding: 12px;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.services label b {
+  display: block;
+}
+
+.services label span {
+  color: var(--mute);
+  font-size: 0.8rem;
+}
+
+.services input:checked + label {
+  border-color: var(--brand);
+  background: color-mix(in srgb, var(--brand) 10%, transparent);
+}
+
+.services input:focus-visible + label,
+.stars input:focus-visible + label {
+  outline: 3px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.stars {
+  display: inline-flex;
+  flex-direction: row-reverse;
+}
+
+.stars input {
+  position: absolute;
+  opacity: 0;
+}
+
+.stars label {
+  padding: 0 2px;
+  color: var(--line);
+  font-size: 1.9rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stars input:checked ~ label,
+.stars label:hover,
+.stars label:hover ~ label {
+  color: var(--star);
+}
+
+.stars.sm label {
+  font-size: 1.4rem;
+}
+
+textarea,
+input[type="text"],
+input[type="email"],
+input[type="tel"] {
+  width: 100%;
+  padding: 11px;
+  background: var(--bg);
+  color: inherit;
+  border: 1.5px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+}
+
+textarea:focus,
+input:focus {
+  outline: 3px solid var(--brand);
+  outline-offset: 1px;
+}
+
+.two {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+@media (max-width: 520px) {
+  .two {
+    grid-template-columns: 1fr;
+  }
+}
+
+.follow {
+  display: none;
+}
+
+.follow.on {
+  display: block;
+}
+
+.yn {
+  display: flex;
+  gap: 10px;
+}
+
+.yn label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+}
+
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  color: var(--mute);
+  font-size: 0.9rem;
+}
+
+.hp {
+  position: absolute;
+  left: -9999px;
+}
+
+button {
+  width: 100%;
+  padding: 14px 22px;
+  background: var(--brand);
+  color: #fff;
+  border: 0;
+  border-radius: 10px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+@media (prefers-color-scheme: dark) {
+  button {
+    color: #06222d;
+  }
+}
+
+button:hover {
+  background: var(--brand-d);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.err {
+  min-height: 1.2em;
+  margin: 6px 0 0;
+  color: var(--err);
+  font-size: 0.88rem;
+}
+
+.thanks {
+  display: none;
+  text-align: center;
+}
+
+.thanks h2 {
+  margin: 0 0 6px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .thanks.on {
+    animation: pop 0.35s ease;
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0.97);
+      opacity: 0;
+    }
+  }
+}
