@@ -1,29 +1,43 @@
+/* ==========================================================
+   CB Tech Review Page - style.css
+   Sections: 1 Colours | 2 Base | 3 Form layout | 4 Service tiles
+             5 Star ratings | 6 Inputs | 7 Follow-up | 8 Button
+             9 Messages | 10 Animation
+   ========================================================== */
+
+
+/* ---------- 1. Colours (change the look here) ---------- */
 :root {
-  --bg: #f4f7f9;
-  --card: #fff;
-  --ink: #12263a;
-  --mute: #5b6b7a;
-  --line: #d5dee6;
-  --brand: #0a6c8f;
-  --brand-d: #07506b;
-  --star: #f0a202;
-  --err: #b3261e;
+  --bg:       #eef3fa;  /* page background */
+  --card:     #fbfdff;  /* form card */
+  --ink:      #1c2f4a;  /* main text */
+  --mute:     #5f7391;  /* secondary text */
+  --line:     #d3deec;  /* borders */
+  --brand:    #0652a5;  /* logo blue: heading, button, selected tile */
+  --brand-d:  #05428a;  /* darker blue for button hover */
+  --star:     #0652a5;  /* chosen stars */
+  --star-off: #c9d7ea;  /* empty stars */
+  --err:      #b3453f;  /* error text */
 }
 
+/* Dark mode: same names, lighter blues */
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #0e1a24;
-    --card: #152532;
-    --ink: #e8f0f5;
-    --mute: #9db0bf;
-    --line: #2a3e4f;
-    --brand: #46b5d8;
-    --brand-d: #7fd0ea;
-    --star: #f6b93b;
-    --err: #ff8a80;
+    --bg:       #0f1b2b;
+    --card:     #16263a;
+    --ink:      #e6eef8;
+    --mute:     #9fb3cc;
+    --line:     #2a3f58;
+    --brand:    #5b9be0;
+    --brand-d:  #8bb9ee;
+    --star:     #6aa6ea;
+    --star-off: #2f4560;
+    --err:      #f0948c;
   }
 }
 
+
+/* ---------- 2. Base ---------- */
 * {
   box-sizing: border-box;
 }
@@ -34,11 +48,12 @@ html {
 
 body {
   margin: 0;
-  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
   background: var(--bg);
   color: var(--ink);
   font-family: Sora, system-ui, -apple-system, "Segoe UI", sans-serif;
   line-height: 1.55;
+  /* keeps content clear of phone notches */
+  padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
 }
 
 main {
@@ -48,37 +63,42 @@ main {
 }
 
 h1 {
-  margin: 0 0 8px;
   font-size: clamp(1.8rem, 6vw, 2.5rem);
-  font-weight: 800;
   line-height: 1.1;
+  margin: 0 0 8px;
+  font-weight: 800;
+  color: var(--brand);
 }
 
 .lead {
-  margin: 0 0 26px;
   color: var(--mute);
+  margin: 0 0 26px;
 }
 
+
+/* ---------- 3. Form card and question groups ---------- */
 form,
 .thanks {
-  padding: 22px;
   background: var(--card);
   border: 1px solid var(--line);
+  border-top: 3px solid var(--brand);
   border-radius: 14px;
+  padding: 22px;
+  box-shadow: 0 6px 24px rgba(6, 82, 165, 0.07);
 }
 
 fieldset {
+  border: 0;
   margin: 0 0 24px;
   padding: 0;
-  border: 0;
 }
 
 legend,
 label.t {
-  display: block;
-  margin-bottom: 8px;
-  padding: 0;
   font-weight: 600;
+  margin-bottom: 8px;
+  display: block;
+  padding: 0;
 }
 
 .hint {
@@ -87,12 +107,15 @@ label.t {
   font-weight: 400;
 }
 
+
+/* ---------- 4. Service tiles ---------- */
 .services {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: 10px;
 }
 
+/* the real radio button is hidden; its label is the tile */
 .services input {
   position: absolute;
   opacity: 0;
@@ -100,11 +123,11 @@ label.t {
 
 .services label {
   display: block;
-  padding: 12px;
   border: 1.5px solid var(--line);
   border-radius: 10px;
-  font-size: 0.92rem;
+  padding: 12px;
   cursor: pointer;
+  font-size: 0.92rem;
 }
 
 .services label b {
@@ -116,26 +139,31 @@ label.t {
   font-size: 0.8rem;
 }
 
+/* selected tile */
 .services input:checked + label {
   border-color: var(--brand);
   background: color-mix(in srgb, var(--brand) 10%, transparent);
 }
 
+/* keyboard focus ring (tiles and stars) */
 .services input:focus-visible + label,
 .stars input:focus-visible + label {
   outline: 3px solid var(--brand);
   outline-offset: 2px;
 }
 
+
+/* ---------- 5. Star ratings ---------- */
 .row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  flex-wrap: wrap;
   gap: 12px;
   margin-bottom: 10px;
+  flex-wrap: wrap;
 }
 
+/* row-reverse lets "~" colour every star before the chosen one */
 .stars {
   display: inline-flex;
   flex-direction: row-reverse;
@@ -147,34 +175,38 @@ label.t {
 }
 
 .stars label {
-  padding: 0 2px;
-  color: var(--line);
   font-size: 1.9rem;
   line-height: 1;
+  color: var(--star-off);
   cursor: pointer;
+  padding: 0 2px;
 }
 
+/* chosen or hovered stars */
 .stars input:checked ~ label,
 .stars label:hover,
 .stars label:hover ~ label {
   color: var(--star);
 }
 
+/* smaller stars for the optional detail ratings */
 .stars.sm label {
   font-size: 1.4rem;
 }
 
+
+/* ---------- 6. Text inputs ---------- */
 textarea,
-input[type="text"],
-input[type="email"],
-input[type="tel"] {
+input[type=text],
+input[type=email],
+input[type=tel] {
   width: 100%;
-  padding: 11px;
-  background: var(--bg);
+  font: inherit;
   color: inherit;
+  background: var(--bg);
   border: 1.5px solid var(--line);
   border-radius: 10px;
-  font: inherit;
+  padding: 11px;
 }
 
 textarea {
@@ -188,6 +220,7 @@ input:focus {
   outline-offset: 1px;
 }
 
+/* name and phone side by side, stacked on small phones */
 .two {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -200,6 +233,9 @@ input:focus {
   }
 }
 
+
+/* ---------- 7. Repair follow-up, checkbox, spam trap ---------- */
+/* hidden until script.js adds the class "on" */
 .follow {
   display: none;
 }
@@ -215,39 +251,42 @@ input:focus {
 
 .yn label {
   display: flex;
-  align-items: center;
   gap: 6px;
+  align-items: center;
   font-weight: 400;
 }
 
 .check {
   display: flex;
-  align-items: flex-start;
   gap: 10px;
-  color: var(--mute);
+  align-items: flex-start;
   font-size: 0.9rem;
+  color: var(--mute);
 }
 
+/* spam trap: off-screen so only bots fill it in */
 .hp {
   position: absolute;
   left: -9999px;
 }
 
+
+/* ---------- 8. Send button ---------- */
 button {
-  width: 100%;
-  padding: 14px 22px;
+  font: inherit;
+  font-weight: 600;
   background: var(--brand);
   color: #fff;
   border: 0;
   border-radius: 10px;
-  font: inherit;
-  font-weight: 600;
+  padding: 14px 22px;
+  width: 100%;
   cursor: pointer;
 }
 
 @media (prefers-color-scheme: dark) {
   button {
-    color: #06222d;
+    color: #06192e;
   }
 }
 
@@ -260,13 +299,16 @@ button:disabled {
   cursor: wait;
 }
 
+
+/* ---------- 9. Messages ---------- */
 .err {
-  min-height: 1.2em;
-  margin: 6px 0 0;
   color: var(--err);
   font-size: 0.88rem;
+  min-height: 1.2em;
+  margin: 6px 0 0;
 }
 
+/* thank-you box: hidden until the review is sent */
 .thanks {
   display: none;
   text-align: center;
@@ -276,6 +318,8 @@ button:disabled {
   margin: 0 0 6px;
 }
 
+
+/* ---------- 10. Animation (skipped if the user prefers less motion) ---------- */
 @media (prefers-reduced-motion: no-preference) {
   .thanks.on {
     animation: pop 0.35s ease;
