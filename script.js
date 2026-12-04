@@ -48,12 +48,10 @@ document.querySelectorAll(".stars").forEach(group => {
 });
 
 
-/* ---------- 3. Show the repair follow-up when needed ---------- */
-// "Was your problem fixed?" only applies to repairs and on-site visits.
+/* ---------- 3. Show the problem-fixed question for repairs ---------- */
 form.addEventListener("change", () => {
   const service = form.service.value;
   const needsFollowUp = service === "repair" || service === "onsite";
-
   document.getElementById("fix").classList.toggle("on", needsFollowUp);
 });
 
