@@ -8,6 +8,7 @@
 
 /* ---------- 1. Colours (change the look here) ---------- */
 :root {
+  color-scheme: light;
   --bg:       #eef3fa;  /* page background */
   --card:     #fbfdff;  /* form card */
   --ink:      #1c2f4a;  /* main text */
@@ -15,27 +16,10 @@
   --line:     #d3deec;  /* borders */
   --brand:    #0652a5;  /* logo blue: heading, button, selected tile */
   --brand-d:  #05428a;  /* darker blue for button hover */
-  --star:     #0652a5;  /* chosen stars */
+  --star:     #f2c94c;  /* chosen stars */
   --star-off: #c9d7ea;  /* empty stars */
   --err:      #b3453f;  /* error text */
 }
-
-/* Dark mode: same names, lighter blues */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg:       #0f1b2b;
-    --card:     #16263a;
-    --ink:      #e6eef8;
-    --mute:     #9fb3cc;
-    --line:     #2a3f58;
-    --brand:    #5b9be0;
-    --brand-d:  #8bb9ee;
-    --star:     #6aa6ea;
-    --star-off: #2f4560;
-    --err:      #f0948c;
-  }
-}
-
 
 /* ---------- 2. Base ---------- */
 * {
@@ -50,7 +34,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: Sora, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: "Georgia", Georgia, serif;
   line-height: 1.55;
   /* keeps content clear of phone notches */
   padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
@@ -60,6 +44,18 @@ main {
   max-width: 640px;
   margin: 0 auto;
   padding: 28px 18px 56px;
+}
+
+.page-header {
+  margin-bottom: 26px;
+  text-align: center;
+}
+
+.logo {
+  display: block;
+  width: min(100%, 150px);
+  height: auto;
+  margin: 0 auto 14px;
 }
 
 h1 {
@@ -72,7 +68,7 @@ h1 {
 
 .lead {
   color: var(--mute);
-  margin: 0 0 26px;
+  margin: 0;
 }
 
 
@@ -111,7 +107,8 @@ label.t {
 /* ---------- 4. Service tiles ---------- */
 .services {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: 1fr;
   gap: 10px;
 }
 
@@ -123,6 +120,7 @@ label.t {
 
 .services label {
   display: block;
+  height: 100%;
   border: 1.5px solid var(--line);
   border-radius: 10px;
   padding: 12px;
@@ -155,12 +153,15 @@ label.t {
 
 /* ---------- 5. Star ratings ---------- */
 .row {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  justify-content: space-between;
   gap: 12px;
   margin-bottom: 10px;
-  flex-wrap: wrap;
+}
+
+.row .stars {
+  justify-self: end;
 }
 
 /* row-reverse lets "~" colour every star before the chosen one */
@@ -228,6 +229,10 @@ input:focus {
 }
 
 @media (max-width: 520px) {
+  .services {
+    grid-template-columns: 1fr;
+  }
+
   .two {
     grid-template-columns: 1fr;
   }
@@ -282,12 +287,6 @@ button {
   padding: 14px 22px;
   width: 100%;
   cursor: pointer;
-}
-
-@media (prefers-color-scheme: dark) {
-  button {
-    color: #06192e;
-  }
 }
 
 button:hover {
