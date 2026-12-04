@@ -10,7 +10,7 @@
 // Your Web3Forms access key. It emails every review to your inbox.
 // Get it free at web3forms.com. It is designed to sit in public page
 // code, so it is safe on GitHub.
-const ACCESS_KEY = "";
+const ACCESS_KEY = "1a0803b1-73cc-42f9-840c-f07b280996e2";
 
 // OPTIONAL: Google Apps Script web app URL. Only needed if you also want
 // reviews saved in a Google Sheet and shown on reviews.html.
