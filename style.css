@@ -34,7 +34,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: "Georgia", Georgia, serif;
+  font-family: Verdana, Geneva, sans-serif;
   line-height: 1.55;
   /* keeps content clear of phone notches */
   padding: env(safe-area-inset-top, 0) 0 env(safe-area-inset-bottom, 0);
